@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="POST" class="bg-light p-4 rounded shadow">
+    {{ form.hidden_tag() }}
+
+    <div class="mb-3">
+        {{ form.nombre_cliente.label(class="form-label") }}
+        {{ form.nombre_cliente(class="form-control") }}
+    </div>
+
+    <div class="mb-3">
+        {{ form.cantidad_personas.label(class="form-label") }}
+        {{ form.cantidad_personas(class="form-control") }}
+    </div>
+
+    <div class="mb-3">
+        {{ form.numero_boletos.label(class="form-label") }}
+        {{ form.numero_boletos(class="form-control") }}
+    </div>
+
+    <div class="mb-3">
+        {{ form.tiene_cineco.label(class="form-label") }}
+        {% for subfield in form.tiene_cineco %}
+        <div class="form-check">
+            {{ subfield(class="form-check-input") }}
+            {{ subfield.label(class="form-check-label") }}
+        </div>
+        {% endfor %}
+    </div>
+
+    {{ form.calcular_precio(class="btn btn-primary w-100") }}
+</form>
+
+{% if total %}
+<div class="alert alert-info mt-4" role="alert">
+    <strong>Valor a pagar:</strong> {{ total }}
+</div>
+{% endif %}
+{% endblock %}

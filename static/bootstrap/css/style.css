@@ -1,0 +1,36 @@
+/* Cinepolis Colors */
+:root {
+    --cinepolis-blue: #003b64;
+    --cinepolis-yellow: #ffd200;
+}
+
+/* Override Bootstrap primary color */
+.btn-primary {
+    background-color: var(--cinepolis-blue);
+    border-color: var(--cinepolis-blue);
+}
+
+.btn-primary:hover {
+    background-color: #002a4d;
+    border-color: #002a4d;
+}
+
+/* Custom styles */
+body {
+    background-color: #f8f9fa;
+}
+
+h1 {
+    color: var(--cinepolis-blue);
+}
+
+.form-control:focus {
+    border-color: var(--cinepolis-blue);
+    box-shadow: 0 0 0 0.2rem rgba(0, 59, 100, 0.25);
+}
+
+.alert-info {
+    background-color: var(--cinepolis-yellow);
+    border-color: var(--cinepolis-blue);
+    color: var(--cinepolis-blue);
+}
